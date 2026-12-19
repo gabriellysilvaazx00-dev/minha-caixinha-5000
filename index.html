@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Caixinha 5 mil">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Minha Caixinha dos R$ 5 Mil</title>
+<style>
+:root{color-scheme:light;--bg:#fff7fb;--panel:#fff;--ink:#71485b;--muted:#a47d90;--line:#f3dce7;--accent:#e88eaf;--accent2:#f6bfd2;--shadow:0 8px 22px #d98eaa20}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 8%,#ffe5ef 0 3px,transparent 4px),radial-gradient(circle at 92% 15%,#f8d6e5 0 4px,transparent 5px),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+body.dark{color-scheme:dark;--bg:#211923;--panel:#302431;--ink:#ffedf4;--muted:#d1aebd;--line:#594252;--accent:#e89ab8;--accent2:#a96887;--shadow:0 8px 22px #0003}
+main{max-width:850px;margin:auto;padding:18px 14px 35px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:12px}.pig{width:76px;height:76px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);border:3px solid #fff}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:0;color:var(--ink)}.subtitle{color:var(--muted);margin:5px 0 16px;font-size:.94rem}
+button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:10px 13px;font-weight:700;box-shadow:var(--shadow)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:15px;margin:14px 0;box-shadow:var(--shadow)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff5f9;border:1px solid #f8e3ec;border-radius:16px;padding:11px}body.dark .stat{background:#3b2b38;border-color:var(--line)}.stat small{display:block;color:var(--muted)}.stat strong{font-size:clamp(1.05rem,4vw,1.4rem);font-variant-numeric:tabular-nums}
+.track{height:13px;background:var(--line);border-radius:20px;overflow:hidden;margin:14px 0 8px}.fill{height:100%;background:linear-gradient(90deg,#f2a9c4,#e47da5);width:0;transition:width .2s;border-radius:20px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;gap:8px}
+.section-title{display:flex;align-items:center;gap:8px;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.bill{border:2px solid #ffffffa8;border-radius:11px;aspect-ratio:1.6;background:var(--c);color:white;font-weight:900;font-size:clamp(.78rem,3.5vw,1.05rem);box-shadow:inset 0 0 0 1px #ffffff66,0 3px 7px #8e526522;position:relative;transition:transform .12s,filter .12s}.bill:active{transform:scale(.96)}.bill:before,.bill:after{content:'✿';position:absolute;color:#ffffffa8;font-size:10px;top:2px}.bill:before{left:5px}.bill:after{right:5px}.bill.saved{filter:brightness(.55) saturate(.7)}.bill .tick{display:none;position:absolute;right:5px;bottom:1px;font-size:1.1rem}.bill.saved .tick{display:block}
+.v2{--c:#36a9b4}.v5{--c:#9561b5}.v10{--c:#d95b68}.v20{--c:#e3bd4e;color:#473916}.v50{--c:#987253}.v100{--c:#397fc0}.v200{--c:#858b98}
+.msg{display:none;background:#ffe7f0;color:#a64e75;padding:12px;border-radius:15px;margin-top:12px;font-weight:750}body.dark .msg{background:#543246;color:#ffd8e8}.actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0}.confirm{display:none}.confirm.show{display:block}.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:.78rem;color:var(--muted);margin-top:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}footer{text-align:center;color:var(--muted);font-size:.76rem;margin-top:18px}.flowerline{text-align:center;color:#e89ab8;letter-spacing:8px;font-size:1.1rem;margin:6px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.bill{font-size:.8rem;aspect-ratio:1.55}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><img class="pig" src="icon-512.png" alt="Porquinho rosa com lacinho"><div><h1>Minha Caixinha dos R$ 5 Mil</h1><div style="color:var(--muted);font-size:.82rem">♡ Um sonho de cada vez ♡</div></div></div><button class="btn" id="theme" aria-label="Alternar tema">🌙</button></header>
+<div class="flowerline">✿ ❀ ✿ ❀ ✿</div><p class="subtitle">Guarde com carinho, marque sua cédula e veja suas conquistas florescerem! 🌷</p>
+<section class="panel" aria-live="polite">
+ <div class="stats">
+  <div class="stat"><small>Já guardei</small><strong id="saved">R$ 0,00</strong></div>
+  <div class="stat"><small>Ainda falta</small><strong id="left">R$ 5.000,00</strong></div>
+ </div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="meta"><span id="percent">0% concluído</span><span id="count">0 de 100 cédulas</span></div>
+ <div class="msg" id="msg"></div>
+</section>
+<div class="actions"><strong class="section-title">🌸 Suas cédulas</strong><button class="btn" id="reset">Recomeçar</button></div>
+<div class="panel confirm" id="confirm"><strong>Limpar todas as marcações?</strong><p>Seu progresso atual será zerado.</p><button class="btn" id="yes" style="background:#b63f4b;color:white">Sim, limpar</button> <button class="btn" id="no">Cancelar</button></div>
+<section class="grid" id="grid" aria-label="100 cédulas para marcar"></section>
+<div class="legend">
+<span><i style="background:#32a9b8"></i>R$ 2</span><span><i style="background:#8755b6"></i>R$ 5</span><span><i style="background:#d34b50"></i>R$ 10</span><span><i style="background:#d9ae36"></i>R$ 20</span><span><i style="background:#936b4c"></i>R$ 50</span><span><i style="background:#2876bd"></i>R$ 100</span><span><i style="background:#777e89"></i>R$ 200</span>
+</div>
+<footer>Seu progresso fica salvo neste aparelho e navegador. Se limpar os dados do navegador, o progresso poderá ser apagado.</footer>
+</main>
+<script>
+const groups=[{v:2,n:10},{v:5,n:24},{v:10,n:6},{v:20,n:20},{v:50,n:16},{v:100,n:12},{v:200,n:12}];
+const values=groups.flatMap(g=>Array(g.n).fill(g.v));
+const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const store='minha-caixinha-5000-progress';
+let checked=new Set(JSON.parse(localStorage.getItem(store)||'[]'));
+const grid=document.querySelector('#grid');
+values.forEach((v,i)=>{let b=document.createElement('button');b.className=`bill v${v}`;b.innerHTML=`R$ ${v}<span class="tick">✓</span>`;b.setAttribute('aria-label',`Cédula de ${fmt(v)}`);b.addEventListener('click',()=>{checked.has(i)?checked.delete(i):checked.add(i);save();draw()});grid.appendChild(b)});
+function save(){localStorage.setItem(store,JSON.stringify([...checked]))}
+function draw(){
+ let sum=[...checked].reduce((a,i)=>a+values[i],0),p=sum/5000*100;
+ document.querySelector('#saved').textContent=fmt(sum);document.querySelector('#left').textContent=fmt(5000-sum);
+ document.querySelector('#percent').textContent=`${p.toLocaleString('pt-BR',{maximumFractionDigits:1})}% concluído`;
+ document.querySelector('#count').textContent=`${checked.size} de 100 cédulas`;
+ document.querySelector('#fill').style.width=p+'%';
+ [...grid.children].forEach((b,i)=>{let yes=checked.has(i);b.classList.toggle('saved',yes);b.setAttribute('aria-pressed',String(yes))});
+ let milestones=[[100,'🏆 Você conseguiu! R$ 5.000,00 guardados!'],[75,'🎉 75% concluídos! Falta pouco!'],[50,'🥳 Metade do desafio! Continue!'],[25,'✨ Primeiro marco: 25%!']];
+ let m=milestones.find(x=>p>=x[0]),el=document.querySelector('#msg');el.textContent=m?m[1]:'';el.style.display=m?'block':'none';
+}
+document.querySelector('#reset').onclick=()=>document.querySelector('#confirm').classList.add('show');
+document.querySelector('#no').onclick=()=>document.querySelector('#confirm').classList.remove('show');
+document.querySelector('#yes').onclick=()=>{checked.clear();save();draw();document.querySelector('#confirm').classList.remove('show')};
+const theme=document.querySelector('#theme');if(localStorage.getItem('minha-caixinha-theme')==='dark')document.body.classList.add('dark');
+function icon(){theme.textContent=document.body.classList.contains('dark')?'☀️':'🌙'}icon();
+theme.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('minha-caixinha-theme',document.body.classList.contains('dark')?'dark':'light');icon()};
+draw();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
